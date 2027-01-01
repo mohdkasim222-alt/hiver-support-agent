@@ -647,3 +647,45 @@ failure analysis
 documented engineering decisions
 
 The current system is best viewed as a measurable prototype, not a production autonomous support system. The evaluation shows that classification is promising but ambiguous multi-symptom messages, retrieval quality, and escalation recall remain the main areas for improvement.
+
+---
+
+## 16. Optional OpenAI Agents API interface
+
+The original local pipeline remains responsible for intent classification, historical-response retrieval, escalation, and the initial grounded reply. The optional Agents API interface adds API-managed conversation sessions and follow-up handling; it does not replace the local models or make the prototype production-ready.
+
+### Prerequisites
+
+1. Create an application API key in your OpenAI Platform project.
+2. Grant the key `api.agents.read`, `api.agents.write`, and `api.responses.write`.
+3. Keep the key in your local/server environment. Do not place it in source code, a browser app, or Git.
+
+Install the OpenAI Python SDK:
+
+```sh
+pip install openai
+```
+
+Set the key in your terminal (macOS/Linux):
+
+```sh
+export OPENAI_API_KEY="your-api-key"
+```
+
+Optional model override (the documented default is `gpt-6.2-sol`):
+
+```sh
+export OPENAI_MODEL="gpt-6.2-sol"
+```
+
+### Run
+
+First complete the local data-processing and model-training steps above so the `models/` and `data/processed/` artifacts exist. Then run:
+
+```sh
+python src/agents_api.py
+```
+
+Enter a customer message. The program creates an Agents API session, invokes the existing local support pipeline through the `analyze_support_message` function tool, and accepts follow-up questions in that same session. Enter `new` to start another session or `exit` to quit.
+
+The API key is read from `OPENAI_API_KEY`; it is never written to the repository. Each new customer case creates a new session; follow-up turns reuse it. This is an experimental integration: validate the API permissions, local model artifacts, and support outputs before using it with real customer conversations. The existing held-out evaluation results remain unchanged and do not establish production readiness for this new interface.
