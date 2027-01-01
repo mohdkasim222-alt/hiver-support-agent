@@ -121,7 +121,7 @@ def main() -> None:
 
     print("AppleSupport AI — OpenAI Agents API")
     print("Type 'exit' to end this session.")
-    print("A new Agents API session is created for each program run.")
+    print("A new Agents API session is created for each customer case.")
 
     try:
         while True:
