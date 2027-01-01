@@ -688,4 +688,4 @@ python src/agents_api.py
 
 Enter a customer message. The program creates an Agents API session, invokes the existing local support pipeline through the `analyze_support_message` function tool, and accepts follow-up questions in that same session. Enter `new` to start another session or `exit` to quit.
 
-The API key is read from `OPENAI_API_KEY`; it is never written to the repository. Each program run creates a new session. This is an experimental integration: validate the API permissions, local model artifacts, and support outputs before using it with real customer conversations. The existing held-out evaluation results remain unchanged and do not establish production readiness for this new interface.
+The API key is read from `OPENAI_API_KEY`; it is never written to the repository. Each new customer case creates a new session; follow-up turns reuse it. This is an experimental integration: validate the API permissions, local model artifacts, and support outputs before using it with real customer conversations. The existing held-out evaluation results remain unchanged and do not establish production readiness for this new interface.
